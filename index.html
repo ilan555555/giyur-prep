@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0f1220" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Giyur Prep" />
+<meta name="application-name" content="Giyur Prep" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<link rel="icon" href="icons/icon-192.png" />
+<title>Giyur Prep — Orthodox Judaism Conversion Trainer</title>
+<style>
+  :root{
+    --bg:#0f1220; --bg2:#161a2e; --card:#1c2138; --card2:#232a47;
+    --ink:#eef1ff; --muted:#9aa3c7; --line:#2c3358;
+    --accent:#6c8cff; --accent2:#8b6cff;
+    --good:#34d399; --good-bg:#0c3b2e; --bad:#f87171; --bad-bg:#3c1414;
+    --gold:#f6c560;
+    --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 700px at 75% -10%,#232a84 0%,var(--bg) 55%);
+    color:var(--ink); line-height:1.5; min-height:100vh;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:24px 18px 64px}
+  header.top{display:flex;align-items:center;gap:14px;margin:8px 0 22px}
+  .logo{
+    width:46px;height:46px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow)
+  }
+  header.top h1{font-size:20px;margin:0;letter-spacing:.2px}
+  header.top p{margin:0;color:var(--muted);font-size:13px}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:18px
+  }
+  h2{margin:0 0 4px;font-size:18px}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.modes{grid-template-columns:1fr}}
+  .mode{
+    cursor:pointer;text-align:left;background:var(--card2);border:1px solid var(--line);
+    border-radius:14px;padding:18px;transition:.15s;color:var(--ink)
+  }
+  .mode:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .mode .mi{font-size:26px;margin-bottom:8px}
+  .mode h3{margin:0 0 4px;font-size:16px}
+  .mode p{margin:0;color:var(--muted);font-size:13px}
+
+  label.fld{display:block;margin:0 0 14px}
+  label.fld .lt{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  select,input[type=number]{
+    width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);
+    border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit
+  }
+  select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.row2{grid-template-columns:1fr}}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{
+    flex:1 1 auto;min-width:84px;background:var(--bg);color:var(--ink);border:1px solid var(--line);
+    border-radius:10px;padding:10px;font-size:14px;cursor:pointer;font-family:inherit;transition:.12s
+  }
+  .seg button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;font-weight:600}
+  .units{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:640px){.units{grid-template-columns:1fr}}
+  .urow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card2);
+    border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .urow .un{font-size:13.5px}
+  .urow .av{font-size:11px;color:var(--muted)}
+  .urow input{width:70px;text-align:center;padding:7px}
+  .quickrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;
+    border-radius:12px;padding:13px 20px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;
+    box-shadow:var(--shadow);transition:.12s
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+  .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+  .btn.sm{padding:8px 14px;font-size:13px;font-weight:500}
+  .btn.row{display:flex;gap:10px;margin-top:6px}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .pill{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;
+    padding:3px 10px;font-size:12px;color:var(--muted);margin-left:6px}
+
+  /* quiz */
+  .qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;color:var(--muted)}
+  .bar{height:8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin-bottom:18px}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+  .qmeta{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .qtext{font-size:18px;font-weight:600;margin:0 0 16px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;
+    padding:13px 15px;font-size:15px;cursor:pointer;color:var(--ink);font-family:inherit;transition:.1s;
+    display:flex;gap:11px;align-items:flex-start
+  }
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt .key{flex:0 0 auto;width:24px;height:24px;border-radius:7px;background:var(--bg);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+  .opt.sel{border-color:var(--accent)}
+  .opt.correct{background:var(--good-bg);border-color:var(--good)}
+  .opt.correct .key{background:var(--good);color:#04150f;border-color:var(--good)}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+  .opt.wrong .key{background:var(--bad);color:#1a0606;border-color:var(--bad)}
+  .opt:disabled{cursor:default;opacity:.95}
+
+  /* order (arrange the words) */
+  .ordnote{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .answerline{min-height:56px;border:1px dashed var(--line);border-radius:12px;padding:9px;margin-bottom:14px;
+    background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+  .answerline .ph{color:var(--muted);font-size:13px;padding:6px 4px}
+  .pool{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    display:inline-block;padding:9px 13px;border-radius:10px;border:1px solid var(--line);
+    background:var(--card2);cursor:pointer;font-size:15px;color:var(--ink);transition:.1s;user-select:none
+  }
+  .chip:hover{border-color:var(--accent)}
+  .answerline .chip{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+  .answerline .chip.ok{background:var(--good-bg);border:1px solid var(--good);color:var(--ink)}
+  .answerline .chip.no{background:var(--bad-bg);border:1px solid var(--bad);color:var(--ink)}
+  .chip.locked{cursor:default}
+
+  .explain{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);
+    font-size:14px;display:none}
+  .explain.show{display:block}
+  .explain b{color:var(--gold)}
+  .qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+  .qnav .right{display:flex;gap:10px}
+
+  /* results */
+  .score{font-size:46px;font-weight:800;letter-spacing:-1px;margin:6px 0}
+  .score small{font-size:16px;color:var(--muted);font-weight:500}
+  .grade{font-size:15px;color:var(--muted)}
+  .bd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+  @media(max-width:640px){.bd{grid-template-columns:1fr}}
+  .bd .b{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+  .bd .b .n{font-weight:700;font-size:18px}
+  .rev{margin-top:8px}
+  .rev .r{background:var(--card2);border:1px solid var(--line);border-left-width:4px;border-radius:10px;
+    padding:12px 14px;margin-bottom:10px}
+  .rev .r.ok{border-left-color:var(--good)}
+  .rev .r.no{border-left-color:var(--bad)}
+  .rev .rq{font-weight:600;margin:0 0 6px;font-size:14.5px}
+  .rev .ra{font-size:13px;margin:2px 0}
+  .rev .ra .tag{color:var(--muted)}
+  .rev .ra.yo-no{color:var(--bad)}
+  .rev .ra.corr{color:var(--good)}
+  .rev .ree{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+  .hide{display:none}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+  .warn{color:var(--gold);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">&#10017;</div>
+    <div>
+      <h1>Giyur Prep <span class="pill" id="qcount">0 questions</span></h1>
+      <p>Orthodox Judaism conversion trainer &middot; based on your "Introduction to Judaism" course</p>
+    </div>
+  </header>
+
+  <!-- ===== HOME ===== -->
+  <section id="home">
+    <div class="card">
+      <h2>Choose a study mode</h2>
+      <p class="sub">Train on one topic at a time, or sit a full exam across every topic. Questions are drawn at random and re-shuffled every round, so no two sessions are the same.</p>
+      <div class="modes">
+        <button class="mode" id="goTrain">
+          <div class="mi">&#127919;</div>
+          <h3>Train a Unit</h3>
+          <p>Pick one topic, a difficulty and how many questions. Get instant feedback and explanations.</p>
+        </button>
+        <button class="mode" id="goExam">
+          <div class="mi">&#128221;</div>
+          <h3>Full Exam</h3>
+          <p>Choose how many questions per unit, sit the difficulty you like, and get graded at the end with a full review.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRAIN SETUP ===== -->
+  <section id="trainSetup" class="hide">
+    <div class="card">
+      <h2>Train a Unit</h2>
+      <p class="sub">Focused practice on a single topic.</p>
+
+      <label class="fld">
+        <span class="lt">Unit / topic</span>
+        <select id="trainUnit"></select>
+      </label>
+
+      <label class="fld">
+        <span class="lt">Difficulty</span>
+        <div class="seg" id="trainDiff">
+          <button data-d="easy">Easy</button>
+          <button data-d="med">Medium</button>
+          <button data-d="hard">Hard</button>
+          <button data-d="mixed" class="on">Mixed</button>
+        </div>
+      </label>
+
+      <div class="row2">
+        <label class="fld">
+          <span class="lt">Number of questions <span id="trainAvail" class="av"></span></span>
+          <input type="number" id="trainN" min="1" max="99" value="10" />
+        </label>
+        <label class="fld">
+          <span class="lt">Feedback</span>
+          <div class="seg" id="trainFb">
+            <button data-fb="instant" class="on">Instant</button>
+            <button data-fb="end">At the end</button>
+          </div>
+        </label>
+      </div>
+
+      <div class="btn row">
+        <button class="btn ghost sm" data-home>&#8592; Back</button>
+        <button class="btn" id="startTrain">Start training &#8594;</button>
+      </div>
+      <div class="warn hide" id="trainWarn"></div>
+    </div>
+  </section>
+
+  <!-- ===== EXAM SETUP ===== -->
+  <section id="examSetup" class="hide">
+    <div class="card">
+      <h2>Full Exam</h2>
+      <p class="sub">Set how many questions you want from each unit. Leave a unit at 0 to skip it.</p>
+
+      <label class="fld">
+        <span class="lt">Difficulty (applies to all units)</span>
+        <div class="seg" id="examDiff">
+          <button data-d="easy">Easy</button>
+          <button data-d="med">Medium</button>
+          <button data-d="hard">Hard</button>
+          <button data-d="mixed" class="on">Mixed</button>
+        </div>
+      </label>
+
+      <span class="lt" style="color:var(--muted);font-size:13px">Quick fill</span>
+      <div class="quickrow">
+        <button class="btn ghost sm" data-fill="1">1 / unit</button>
+        <button class="btn ghost sm" data-fill="2">2 / unit</button>
+        <button class="btn ghost sm" data-fill="3">3 / unit</button>
+        <button class="btn ghost sm" data-fill="5">5 / unit</button>
+        <button class="btn ghost sm" data-fill="0">Clear</button>
+      </div>
+
+      <div class="units" id="examUnits"></div>
+
+      <p class="sub" style="margin-top:16px">Total questions: <span id="examTotal">0</span></p>
+
+      <div class="btn row">
+        <button class="btn ghost sm" data-home>&#8592; Back</button>
+        <button class="btn" id="startExam">Start exam &#8594;</button>
+      </div>
+      <div class="warn hide" id="examWarn"></div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz" class="hide">
+    <div class="card">
+      <div class="qhead">
+        <span id="progress">Question 1 of 10</span>
+        <span id="qScore">Score: 0</span>
+      </div>
+      <div class="bar"><i id="qbar"></i></div>
+      <div class="qmeta" id="qMeta"></div>
+      <p class="qtext" id="qText"></p>
+
+      <div id="mcqArea">
+        <div class="opts" id="qOpts"></div>
+      </div>
+
+      <div id="orderArea" class="hide">
+        <div class="ordnote">Tap the words to build the blessing in order. Tap a placed word to send it back. Watch the endings &mdash; not every word belongs!</div>
+        <div class="answerline" id="ordAns"></div>
+        <div class="pool" id="ordPool"></div>
+      </div>
+
+      <div class="explain" id="qExplain"></div>
+
+      <div class="qnav">
+        <button class="btn ghost sm" id="quitQuiz">Quit</button>
+        <div class="right">
+          <button class="btn ghost sm hide" id="clearBtn">Clear</button>
+          <button class="btn" id="nextBtn" disabled>Next</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Tip: for multiple choice press <b>1&ndash;4</b> to choose, then <b>Enter</b> for next.</p>
+  </section>
+
+  <!-- ===== RESULTS ===== -->
+  <section id="results" class="hide">
+    <div class="card">
+      <h2 id="resTitle">Your results</h2>
+      <div class="score" id="resScore">0% <small>(0/0)</small></div>
+      <div class="grade" id="resGrade"></div>
+      <div class="bd" id="resBreakdown"></div>
+      <div class="btn row">
+        <button class="btn ghost sm" data-home>Home</button>
+        <button class="btn" id="retry">Try again</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Review <span class="pill" id="revCount"></span></h2>
+      <p class="sub">Go through every question &mdash; correct answers in green, your mistakes in red.</p>
+      <div class="rev" id="resReview"></div>
+    </div>
+  </section>
+
+  <footer>First version &middot; all questions are drawn from your course document and verified against Orthodox halachic sources. Tell me which units need more depth and I'll expand the bank.</footer>
+</div>
+
+<script src="questions.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./service-worker.js").catch(function() {
+      // The app still works without offline caching.
+    });
+  });
+}
+</script>
+<script>
+(function(){
+  "use strict";
+  var UNITS = window.UNITS || [];
+  var QUESTIONS = window.QUESTIONS || [];
+  var DIFF_LABEL = { easy:"Easy", med:"Medium", hard:"Hard" };
+
+  function $(id){ return document.getElementById(id); }
+  function show(id){
+    ["home","trainSetup","examSetup","quiz","results"].forEach(function(s){ $(s).classList.add("hide"); });
+    $(id).classList.remove("hide");
+    window.scrollTo(0,0);
+  }
+  function shuffle(a){
+    a = a.slice();
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  function pool(unit, diff){
+    return QUESTIONS.filter(function(q){ return q.u==unit && (diff=="mixed" || q.d==diff); });
+  }
+  function unitName(id){ for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id==id) return UNITS[i].name; } return "Unit "+id; }
+
+  $("qcount").textContent = QUESTIONS.length + " questions";
+
+  // ---------- navigation ----------
+  $("goTrain").addEventListener("click", function(){ show("trainSetup"); });
+  $("goExam").addEventListener("click", function(){ show("examSetup"); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-home]"), function(b){
+    b.addEventListener("click", function(){ show("home"); });
+  });
+
+  // ---------- segmented controls ----------
+  function seg(containerId, attr, onChange){
+    var c = $(containerId);
+    c.addEventListener("click", function(e){
+      var b = e.target.closest("button"); if(!b) return;
+      Array.prototype.forEach.call(c.querySelectorAll("button"), function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      if(onChange) onChange(b.getAttribute(attr));
+    });
+  }
+  function segValue(containerId, attr){
+    var on = $(containerId).querySelector("button.on");
+    return on ? on.getAttribute(attr) : null;
+  }
+
+  // ---------- TRAIN setup ----------
+  (function buildTrain(){
+    var sel = $("trainUnit");
+    UNITS.forEach(function(u){
+      var o = document.createElement("option");
+      o.value = u.id; o.textContent = "Unit " + u.id + " \u2014 " + u.name;
+      sel.appendChild(o);
+    });
+    seg("trainDiff", "data-d", updateTrainAvail);
+    seg("trainFb", "data-fb");
+    sel.addEventListener("change", updateTrainAvail);
+    updateTrainAvail();
+  })();
+  function updateTrainAvail(){
+    var unit = parseInt($("trainUnit").value, 10);
+    var diff = segValue("trainDiff", "data-d");
+    var n = pool(unit, diff).length;
+    $("trainAvail").textContent = "(" + n + " available)";
+    var inp = $("trainN");
+    if(parseInt(inp.value,10) > n) inp.value = n;
+  }
+  $("startTrain").addEventListener("click", function(){
+    var unit = parseInt($("trainUnit").value, 10);
+    var diff = segValue("trainDiff", "data-d");
+    var fb = segValue("trainFb", "data-fb");
+    var p = pool(unit, diff);
+    var n = Math.max(1, Math.min(parseInt($("trainN").value,10)||1, p.length));
+    var warn = $("trainWarn");
+    if(p.length === 0){
+      warn.classList.remove("hide");
+      warn.textContent = "No questions for that unit / difficulty yet \u2014 try 'Mixed'.";
+      return;
+    }
+    warn.classList.add("hide");
+    var picked = shuffle(p).slice(0, n);
+    startQuiz(picked, { mode:"train", feedback:fb, title:"Unit " + unit + " \u2014 " + unitName(unit) });
+  });
+
+  // ---------- EXAM setup ----------
+  var examInputs = {};
+  (function buildExam(){
+    var grid = $("examUnits");
+    UNITS.forEach(function(u){
+      var avail = pool(u.id, segValue("examDiff","data-d") || "mixed").length;
+      var row = document.createElement("div");
+      row.className = "urow";
+      row.innerHTML = '<div><div class="un">U' + u.id + ' \u00b7 ' + u.short + '</div><div class="av" data-av="' + u.id + '">' + avail + ' available</div></div>';
+      var inp = document.createElement("input");
+      inp.type = "number"; inp.min = "0"; inp.max = "99"; inp.value = "0";
+      inp.addEventListener("input", updateExamTotal);
+      examInputs[u.id] = inp;
+      row.appendChild(inp);
+      grid.appendChild(row);
+    });
+    seg("examDiff", "data-d", refreshExamAvail);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-fill]"), function(b){
+      b.addEventListener("click", function(){
+        var v = b.getAttribute("data-fill");
+        UNITS.forEach(function(u){
+          var max = pool(u.id, segValue("examDiff","data-d")).length;
+          examInputs[u.id].value = v == "0" ? 0 : Math.min(parseInt(v,10), max);
+        });
+        updateExamTotal();
+      });
+    });
+    updateExamTotal();
+  })();
+  function refreshExamAvail(){
+    var diff = segValue("examDiff", "data-d");
+    UNITS.forEach(function(u){
+      var n = pool(u.id, diff).length;
+      var el = document.querySelector('[data-av="' + u.id + '"]');
+      if(el) el.textContent = n + " available";
+      if(parseInt(examInputs[u.id].value,10) > n) examInputs[u.id].value = n;
+    });
+    updateExamTotal();
+  }
+  function updateExamTotal(){
+    var t = 0;
+    UNITS.forEach(function(u){ t += parseInt(examInputs[u.id].value,10) || 0; });
+    $("examTotal").textContent = t;
+  }
+  $("startExam").addEventListener("click", function(){
+    var diff = segValue("examDiff", "data-d");
+    var picked = [];
+    UNITS.forEach(function(u){
+      var want = parseInt(examInputs[u.id].value,10) || 0;
+      if(want > 0){
+        var p = pool(u.id, diff);
+        picked = picked.concat(shuffle(p).slice(0, Math.min(want, p.length)));
+      }
+    });
+    var warn = $("examWarn");
+    if(picked.length === 0){
+      warn.classList.remove("hide");
+      warn.textContent = "Choose at least one question using the quick-fill buttons or the per-unit boxes.";
+      return;
+    }
+    warn.classList.add("hide");
+    startQuiz(shuffle(picked), { mode:"exam", feedback:"end", title:"Full Exam" });
+  });
+
+  // ---------- QUIZ engine ----------
+  var Q = null;
+
+  function buildItem(ref){
+    if(ref.t === "order"){
+      var all = (ref.tokens || []).concat(ref.distractors || []).map(function(txt){ return { txt:txt }; });
+      return { ref:ref, type:"order", pool:shuffle(all), picked:[], locked:false };
+    }
+    var opts = ref.o.map(function(text,i){ return { text:text, correct:(i===ref.a) }; });
+    return { ref:ref, type:"mcq", opts:shuffle(opts), chosen:null };
+  }
+  function startQuiz(list, opts){
+    Q = { items:list.map(buildItem), i:0, score:0, mode:opts.mode, feedback:opts.feedback, title:opts.title };
+    show("quiz");
+    renderQ();
+  }
+  function instant(){ return Q.mode === "train" && Q.feedback === "instant"; }
+  function answered(it){ return it.type === "order" ? it.picked.length > 0 : it.chosen !== null; }
+  function isCorrect(it){
+    if(it.type === "order"){
+      var a = it.picked.map(function(p){ return it.pool[p].txt; });
+      var b = it.ref.tokens;
+      if(a.length !== b.length) return false;
+      for(var k=0;k<b.length;k++){ if(a[k] !== b[k]) return false; }
+      return true;
+    }
+    return !!(it.opts[it.chosen] && it.opts[it.chosen].correct);
+  }
+  function locked(it){ return it.type === "order" ? it.locked : (instant() && it.chosen !== null); }
+
+  function renderQ(){
+    var it = Q.items[Q.i];
+    var total = Q.items.length;
+    $("progress").textContent = "Question " + (Q.i+1) + " of " + total;
+    $("qScore").textContent = instant() ? ("Score: " + Q.score) : "Exam mode";
+    $("qbar").style.width = ((Q.i)/total*100) + "%";
+    $("qMeta").textContent = "Unit " + it.ref.u + " \u00b7 " + unitName(it.ref.u) + " \u00b7 " + (DIFF_LABEL[it.ref.d]||it.ref.d);
+    $("qText").textContent = it.ref.q;
+    $("qExplain").classList.remove("show");
+
+    if(it.type === "order"){ renderOrder(it); } else { renderMcq(it); }
+    renderNav(it);
+  }
+
+  function renderMcq(it){
+    $("mcqArea").classList.remove("hide");
+    $("orderArea").classList.add("hide");
+    $("clearBtn").classList.add("hide");
+    var box = $("qOpts"); box.innerHTML = "";
+    var letters = ["A","B","C","D","E","F"];
+    var lock = locked(it);
+    it.opts.forEach(function(op, idx){
+      var b = document.createElement("button");
+      b.className = "opt"; b.type = "button"; b.disabled = lock;
+      b.innerHTML = '<span class="key">' + letters[idx] + '</span><span>' + op.text + '</span>';
+      if(it.chosen === idx) b.classList.add("sel");
+      if(lock){
+        if(op.correct) b.classList.add("correct");
+        else if(it.chosen === idx) b.classList.add("wrong");
+      }
+      b.addEventListener("click", function(){ chooseMcq(idx); });
+      box.appendChild(b);
+    });
+    if(lock) showExplain(it);
+  }
+
+  function chooseMcq(idx){
+    var it = Q.items[Q.i];
+    if(locked(it)) return;
+    var firstTime = (it.chosen === null);
+    it.chosen = idx;
+    if(instant()){
+      if(isCorrect(it) && firstTime) Q.score++;
+    }
+    renderMcq(it);
+    renderNav(it);
+  }
+
+  function renderOrder(it){
+    $("mcqArea").classList.add("hide");
+    $("orderArea").classList.remove("hide");
+    var lock = it.locked;
+
+    var ans = $("ordAns"); ans.innerHTML = "";
+    if(it.picked.length === 0){
+      var ph = document.createElement("span"); ph.className = "ph";
+      ph.textContent = "Your blessing will appear here\u2026";
+      ans.appendChild(ph);
+    }
+    it.picked.forEach(function(poolIdx, pos){
+      var c = document.createElement("span");
+      c.className = "chip" + (lock ? " locked" : "");
+      c.textContent = it.pool[poolIdx].txt;
+      if(lock){
+        var correctTok = it.ref.tokens[pos];
+        c.classList.add(it.pool[poolIdx].txt === correctTok ? "ok" : "no");
+      } else {
+        c.addEventListener("click", function(){ it.picked.splice(pos,1); renderQ(); });
+      }
+      ans.appendChild(c);
+    });
+
+    var poolBox = $("ordPool"); poolBox.innerHTML = "";
+    if(!lock){
+      it.pool.forEach(function(tok, poolIdx){
+        if(it.picked.indexOf(poolIdx) >= 0) return;
+        var c = document.createElement("span");
+        c.className = "chip"; c.textContent = tok.txt;
+        c.addEventListener("click", function(){ it.picked.push(poolIdx); renderQ(); });
+        poolBox.appendChild(c);
+      });
+    }
+
+    var clr = $("clearBtn");
+    if(!lock && it.picked.length > 0){ clr.classList.remove("hide"); } else { clr.classList.add("hide"); }
+    if(lock) showExplain(it);
+  }
+
+  function checkOrder(){
+    var it = Q.items[Q.i];
+    if(it.locked) return;
+    it.locked = true;
+    if(isCorrect(it)) Q.score++;
+    renderQ();
+  }
+
+  $("clearBtn").addEventListener("click", function(){
+    var it = Q.items[Q.i];
+    if(it.type === "order" && !it.locked){ it.picked = []; renderQ(); }
+  });
+
+  function showExplain(it){
+    var ex = $("qExplain");
+    var html = "";
+    if(it.type === "order"){
+      var ok = isCorrect(it);
+      html = ok
+        ? '<b>&#10003; Correct.</b> '
+        : '<b>&#10007; Not quite.</b> The correct order is: <b>' + it.ref.tokens.join(" ") + '</b>. ';
+      if(it.ref.e) html += it.ref.e;
+    } else {
+      var correct = it.opts.find(function(o){ return o.correct; });
+      var ok2 = isCorrect(it);
+      html = (ok2 ? '<b>&#10003; Correct.</b> ' : '<b>&#10007; The answer is:</b> ' + (correct?correct.text:"") + '. ');
+      if(it.ref.e) html += it.ref.e;
+    }
+    ex.innerHTML = html;
+    ex.classList.add("show");
+  }
+
+  function renderNav(it){
+    var btn = $("nextBtn");
+    var last = Q.i === Q.items.length - 1;
+    if(it.type === "order" && instant() && !it.locked){
+      btn.textContent = "Check";
+      btn.disabled = it.picked.length === 0;
+    } else {
+      btn.textContent = last ? "Finish \u2713" : "Next \u2192";
+      btn.disabled = !answered(it);
+    }
+  }
+
+  function primary(){
+    var it = Q.items[Q.i];
+    if(it.type === "order" && instant() && !it.locked){
+      if(it.picked.length === 0) return;
+      checkOrder();
+      return;
+    }
+    if(!answered(it)) return;
+    if(Q.i < Q.items.length - 1){ Q.i++; renderQ(); }
+    else { finish(); }
+  }
+  $("nextBtn").addEventListener("click", primary);
+
+  $("quitQuiz").addEventListener("click", function(){
+    if(confirm("Quit this session? Progress will be lost.")) show("home");
+  });
+
+  document.addEventListener("keydown", function(e){
+    if($("quiz").classList.contains("hide")) return;
+    var it = Q.items[Q.i];
+    if(it.type === "mcq" && e.key >= "1" && e.key <= "6"){
+      var idx = parseInt(e.key,10) - 1;
+      if(idx < it.opts.length) chooseMcq(idx);
+    } else if(e.key === "Enter"){
+      if(!$("nextBtn").disabled) primary();
+    }
+  });
+
+  // ---------- RESULTS ----------
+  function finish(){
+    $("qbar").style.width = "100%";
+    var correct = 0, byUnit = {};
+    Q.items.forEach(function(it){
+      var ok = isCorrect(it);
+      if(ok) correct++;
+      var u = it.ref.u; byUnit[u] = byUnit[u] || { c:0, t:0 };
+      byUnit[u].t++; if(ok) byUnit[u].c++;
+    });
+    var total = Q.items.length;
+    var pct = Math.round(correct/total*100);
+    $("resTitle").textContent = Q.title;
+    $("resScore").innerHTML = pct + "% <small>(" + correct + "/" + total + ")</small>";
+    var grade = pct>=85 ? "Excellent \u2014 you're well prepared." :
+                pct>=70 ? "Good \u2014 a little more revision and you've got it." :
+                pct>=50 ? "Getting there \u2014 focus on your weak units." :
+                          "Keep training \u2014 review the explanations below.";
+    $("resGrade").textContent = grade;
+
+    var bd = $("resBreakdown"); bd.innerHTML = "";
+    Object.keys(byUnit).sort(function(a,b){ return a-b; }).forEach(function(u){
+      var o = byUnit[u];
+      var d = document.createElement("div"); d.className = "b";
+      d.innerHTML = '<div class="n">' + o.c + '/' + o.t + '</div>U' + u + ' \u00b7 ' + unitName(parseInt(u,10));
+      bd.appendChild(d);
+    });
+
+    $("revCount").textContent = correct + "/" + total + " correct";
+    var rev = $("resReview"); rev.innerHTML = "";
+    Q.items.forEach(function(it, n){
+      var ok = isCorrect(it);
+      var r = document.createElement("div"); r.className = "r " + (ok ? "ok" : "no");
+      var html = '<p class="rq">' + (n+1) + '. ' + it.ref.q + '</p>';
+      if(it.type === "order"){
+        var your = it.picked.length ? it.picked.map(function(p){ return it.pool[p].txt; }).join(" ") : "(no answer)";
+        if(ok){
+          html += '<p class="ra corr"><span class="tag">&#10003; Your order:</span> ' + your + '</p>';
+        } else {
+          html += '<p class="ra yo-no"><span class="tag">&#10007; Your order:</span> ' + your + '</p>';
+          html += '<p class="ra corr"><span class="tag">&#10003; Correct:</span> ' + it.ref.tokens.join(" ") + '</p>';
+        }
+      } else {
+        var corr = it.opts.find(function(o){ return o.correct; });
+        var your2 = it.chosen !== null ? it.opts[it.chosen].text : "(no answer)";
+        if(ok){
+          html += '<p class="ra corr"><span class="tag">&#10003; Your answer:</span> ' + your2 + '</p>';
+        } else {
+          html += '<p class="ra yo-no"><span class="tag">&#10007; Your answer:</span> ' + your2 + '</p>';
+          html += '<p class="ra corr"><span class="tag">&#10003; Correct:</span> ' + (corr?corr.text:"") + '</p>';
+        }
+      }
+      if(it.ref.e) html += '<p class="ree">' + it.ref.e + '</p>';
+      r.innerHTML = html;
+      rev.appendChild(r);
+    });
+    show("results");
+  }
+
+  $("retry").addEventListener("click", function(){
+    if(!Q){ show("home"); return; }
+    var fresh = Q.items.map(function(it){ return it.ref; });
+    startQuiz(shuffle(fresh), { mode:Q.mode, feedback:Q.feedback, title:Q.title });
+  });
+})();
+</script>
+</body>
+</html>

@@ -163,6 +163,22 @@
   .hide{display:none}
   footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
   .warn{color:var(--gold);font-size:13px;margin-top:8px}
+
+
+  /* progress + flashcards */
+  .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media(max-width:640px){.statgrid{grid-template-columns:1fr}}
+  .stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+  .stat .topline{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .stat .pct{font-weight:700;color:var(--gold)}
+  .stat .mini{color:var(--muted);font-size:12px}
+  .meter{height:6px;border-radius:999px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+  .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0}
+  .flashanswer{display:none;margin-top:14px;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+  .flashanswer.show{display:block}
+  .flashanswer .label{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  .flashanswer .ans{font-size:17px;font-weight:700;margin-bottom:8px}
+  .flashanswer .exp{color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -191,6 +207,21 @@
           <h3>Full Exam</h3>
           <p>Choose how many questions per unit, sit the difficulty you like, and get graded at the end with a full review.</p>
         </button>
+        <button class="mode" id="goFlash">
+          <div class="mi">&#128161;</div>
+          <h3>Flashcards / Cram</h3>
+          <p>See the question first, reveal the answer, then mark it as known or needing more practice.</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="card" id="progressCard">
+      <h2>Your progress <span class="pill" id="progressSessions">0 sessions</span></h2>
+      <p class="sub" id="progressSummary">No tracked sessions yet. Finish training or an exam and your weak units will appear here.</p>
+      <div class="statgrid" id="progressGrid"></div>
+      <div class="btn row">
+        <button class="btn ghost sm" id="retryLastMistakes" disabled>Retry last mistakes</button>
+        <button class="btn ghost sm" id="clearProgress">Clear progress</button>
       </div>
     </div>
   </section>
@@ -238,6 +269,41 @@
     </div>
   </section>
 
+
+  <!-- ===== FLASHCARD SETUP ===== -->
+  <section id="flashSetup" class="hide">
+    <div class="card">
+      <h2>Flashcards / Cram</h2>
+      <p class="sub">Fast review without multiple-choice hints. Reveal the answer, then mark it as known or needing practice.</p>
+
+      <label class="fld">
+        <span class="lt">Unit / topic</span>
+        <select id="flashUnit"></select>
+      </label>
+
+      <label class="fld">
+        <span class="lt">Difficulty</span>
+        <div class="seg" id="flashDiff">
+          <button data-d="easy">Easy</button>
+          <button data-d="med">Medium</button>
+          <button data-d="hard">Hard</button>
+          <button data-d="mixed" class="on">Mixed</button>
+        </div>
+      </label>
+
+      <label class="fld">
+        <span class="lt">Number of cards <span id="flashAvail" class="av"></span></span>
+        <input type="number" id="flashN" min="1" max="99" value="20" />
+      </label>
+
+      <div class="btn row">
+        <button class="btn ghost sm" data-home>&#8592; Back</button>
+        <button class="btn" id="startFlash">Start flashcards &#8594;</button>
+      </div>
+      <div class="warn hide" id="flashWarn"></div>
+    </div>
+  </section>
+
   <!-- ===== EXAM SETUP ===== -->
   <section id="examSetup" class="hide">
     <div class="card">
@@ -260,6 +326,8 @@
         <button class="btn ghost sm" data-fill="2">2 / unit</button>
         <button class="btn ghost sm" data-fill="3">3 / unit</button>
         <button class="btn ghost sm" data-fill="5">5 / unit</button>
+        <button class="btn ghost sm" data-fill="10">10 / unit</button>
+        <button class="btn ghost sm" data-fill="15">15 / unit</button>
         <button class="btn ghost sm" data-fill="0">Clear</button>
       </div>
 
@@ -309,6 +377,33 @@
     <p class="hint">Tip: for multiple choice press <b>1&ndash;4</b> to choose, then <b>Enter</b> for next.</p>
   </section>
 
+
+  <!-- ===== FLASHCARDS ===== -->
+  <section id="flashcards" class="hide">
+    <div class="card">
+      <div class="qhead">
+        <span id="flashProgress">Card 1 of 10</span>
+        <span id="flashScore">Known: 0</span>
+      </div>
+      <div class="bar"><i id="flashBar"></i></div>
+      <div class="qmeta" id="flashMeta"></div>
+      <p class="qtext" id="flashText"></p>
+      <div class="flashanswer" id="flashAnswer">
+        <div class="label">Answer</div>
+        <div class="ans" id="flashAnsText"></div>
+        <div class="exp" id="flashExp"></div>
+      </div>
+      <div class="qnav">
+        <button class="btn ghost sm" id="quitFlash">Quit</button>
+        <div class="right">
+          <button class="btn ghost sm hide" id="needFlash">Need practice</button>
+          <button class="btn ghost sm hide" id="knowFlash">I know it</button>
+          <button class="btn" id="revealFlash">Reveal answer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== RESULTS ===== -->
   <section id="results" class="hide">
     <div class="card">
@@ -318,6 +413,7 @@
       <div class="bd" id="resBreakdown"></div>
       <div class="btn row">
         <button class="btn ghost sm" data-home>Home</button>
+        <button class="btn ghost sm" id="retryMistakes">Retry mistakes</button>
         <button class="btn" id="retry">Try again</button>
       </div>
     </div>
@@ -350,9 +446,10 @@ if ("serviceWorker" in navigator) {
 
   function $(id){ return document.getElementById(id); }
   function show(id){
-    ["home","trainSetup","examSetup","quiz","results"].forEach(function(s){ $(s).classList.add("hide"); });
+    ["home","trainSetup","flashSetup","examSetup","quiz","flashcards","results"].forEach(function(s){ $(s).classList.add("hide"); });
     $(id).classList.remove("hide");
     window.scrollTo(0,0);
+    if(id === "home") renderHomeProgress();
   }
   function shuffle(a){
     a = a.slice();
@@ -366,9 +463,89 @@ if ("serviceWorker" in navigator) {
 
   $("qcount").textContent = QUESTIONS.length + " questions";
 
+  var PROGRESS_KEY = "giyurPrepProgressV1";
+  var MISTAKES_KEY = "giyurPrepLastMistakesV1";
+
+  function refKey(ref){ return ref.u + "|" + ref.d + "|" + ref.q; }
+  function findQuestionByKey(key){
+    for(var i=0;i<QUESTIONS.length;i++){ if(refKey(QUESTIONS[i]) === key) return QUESTIONS[i]; }
+    return null;
+  }
+  function loadJson(key, fallback){
+    try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+    catch(e){ return fallback; }
+  }
+  function saveJson(key, value){
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch(e){}
+  }
+  function uniqueKeys(keys){
+    var seen = {}, out = [];
+    keys.forEach(function(k){ if(k && !seen[k]){ seen[k] = true; out.push(k); } });
+    return out;
+  }
+  function loadProgress(){
+    return loadJson(PROGRESS_KEY, { sessions:0, total:{ c:0, t:0 }, units:{} });
+  }
+  function saveProgressByUnit(byUnit){
+    var p = loadProgress();
+    p.sessions = (p.sessions || 0) + 1;
+    p.total = p.total || { c:0, t:0 };
+    p.units = p.units || {};
+    Object.keys(byUnit).forEach(function(u){
+      var src = byUnit[u];
+      var dst = p.units[u] || { c:0, t:0, sessions:0, lastPct:0 };
+      dst.c += src.c; dst.t += src.t; dst.sessions += 1;
+      dst.lastPct = src.t ? Math.round(src.c/src.t*100) : 0;
+      p.units[u] = dst;
+      p.total.c += src.c; p.total.t += src.t;
+    });
+    saveJson(PROGRESS_KEY, p);
+    renderHomeProgress();
+  }
+  function renderHomeProgress(){
+    if(!$('progressGrid')) return;
+    var p = loadProgress();
+    var sessions = p.sessions || 0;
+    var total = p.total || { c:0, t:0 };
+    $('progressSessions').textContent = sessions + (sessions === 1 ? ' session' : ' sessions');
+    var pct = total.t ? Math.round(total.c/total.t*100) : 0;
+    $('progressSummary').textContent = total.t
+      ? ('Overall: ' + pct + '% (' + total.c + '/' + total.t + '). Lowest units appear first so you know where to train next.')
+      : 'No tracked sessions yet. Finish training or an exam and your weak units will appear here.';
+    var grid = $('progressGrid'); grid.innerHTML = '';
+    var rows = Object.keys(p.units || {}).map(function(u){
+      var o = p.units[u];
+      return { u:parseInt(u,10), c:o.c||0, t:o.t||0, sessions:o.sessions||0, pct:o.t?Math.round(o.c/o.t*100):0, last:o.lastPct||0 };
+    }).sort(function(a,b){ return a.pct - b.pct || a.u - b.u; });
+    if(rows.length === 0){
+      var empty = document.createElement('div'); empty.className = 'stat';
+      empty.textContent = 'No saved results yet.';
+      grid.appendChild(empty);
+    } else {
+      rows.forEach(function(r){
+        var d = document.createElement('div'); d.className = 'stat';
+        d.innerHTML = '<div class="topline"><span>U' + r.u + ' · ' + unitName(r.u) + '</span><span class="pct">' + r.pct + '%</span></div>' +
+          '<div class="meter"><i style="width:' + r.pct + '%"></i></div>' +
+          '<div class="mini">' + r.c + '/' + r.t + ' lifetime · last session ' + r.last + '%</div>';
+        grid.appendChild(d);
+      });
+    }
+    var lastMistakes = loadJson(MISTAKES_KEY, []);
+    $('retryLastMistakes').disabled = lastMistakes.length === 0;
+    $('retryLastMistakes').textContent = lastMistakes.length ? ('Retry last mistakes (' + lastMistakes.length + ')') : 'Retry last mistakes';
+  }
+  function answerText(ref){
+    if(ref.t === 'order') return (ref.tokens || []).join(' ');
+    return ref.o && ref.o.length ? ref.o[ref.a || 0] : '';
+  }
+
+  renderHomeProgress();
+
   // ---------- navigation ----------
   $("goTrain").addEventListener("click", function(){ show("trainSetup"); });
   $("goExam").addEventListener("click", function(){ show("examSetup"); });
+  $("goFlash").addEventListener("click", function(){ show("flashSetup"); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-home]"), function(b){
     b.addEventListener("click", function(){ show("home"); });
   });
@@ -490,6 +667,100 @@ if ("serviceWorker" in navigator) {
     startQuiz(shuffle(picked), { mode:"exam", feedback:"end", title:"Full Exam" });
   });
 
+
+  // ---------- FLASHCARD setup + engine ----------
+  var F = null;
+  (function buildFlash(){
+    var sel = $('flashUnit');
+    var all = document.createElement('option');
+    all.value = 'all'; all.textContent = 'All units';
+    sel.appendChild(all);
+    UNITS.forEach(function(u){
+      var o = document.createElement('option');
+      o.value = u.id; o.textContent = 'Unit ' + u.id + ' — ' + u.name;
+      sel.appendChild(o);
+    });
+    seg('flashDiff', 'data-d', updateFlashAvail);
+    sel.addEventListener('change', updateFlashAvail);
+    updateFlashAvail();
+  })();
+  function flashPool(){
+    var unit = $('flashUnit').value;
+    var diff = segValue('flashDiff', 'data-d');
+    return QUESTIONS.filter(function(q){
+      var unitOk = unit === 'all' || q.u == unit;
+      return unitOk && (diff === 'mixed' || q.d === diff);
+    });
+  }
+  function updateFlashAvail(){
+    var n = flashPool().length;
+    $('flashAvail').textContent = '(' + n + ' available)';
+    var inp = $('flashN');
+    if(parseInt(inp.value,10) > n) inp.value = n;
+  }
+  $('startFlash').addEventListener('click', function(){
+    var p = flashPool();
+    var warn = $('flashWarn');
+    if(p.length === 0){
+      warn.classList.remove('hide');
+      warn.textContent = "No cards for that unit / difficulty yet — try 'Mixed'.";
+      return;
+    }
+    warn.classList.add('hide');
+    var n = Math.max(1, Math.min(parseInt($('flashN').value,10)||1, p.length));
+    startFlash(shuffle(p).slice(0,n));
+  });
+  function startFlash(list){
+    F = { items:list, i:0, known:0, missed:[], byUnit:{}, revealed:false };
+    show('flashcards');
+    renderFlash();
+  }
+  function renderFlash(){
+    var ref = F.items[F.i];
+    var total = F.items.length;
+    $('flashProgress').textContent = 'Card ' + (F.i+1) + ' of ' + total;
+    $('flashScore').textContent = 'Known: ' + F.known;
+    $('flashBar').style.width = ((F.i)/total*100) + '%';
+    $('flashMeta').textContent = 'Unit ' + ref.u + ' · ' + unitName(ref.u) + ' · ' + (DIFF_LABEL[ref.d]||ref.d);
+    $('flashText').textContent = ref.q;
+    $('flashAnsText').textContent = answerText(ref);
+    $('flashExp').textContent = ref.e || '';
+    $('flashAnswer').classList.toggle('show', F.revealed);
+    $('revealFlash').classList.toggle('hide', F.revealed);
+    $('needFlash').classList.toggle('hide', !F.revealed);
+    $('knowFlash').classList.toggle('hide', !F.revealed);
+  }
+  function markFlash(ok){
+    var ref = F.items[F.i];
+    var u = ref.u;
+    F.byUnit[u] = F.byUnit[u] || { c:0, t:0 };
+    F.byUnit[u].t++;
+    if(ok){ F.known++; F.byUnit[u].c++; }
+    else {
+      F.missed = uniqueKeys(F.missed.concat([refKey(ref)]));
+      saveJson(MISTAKES_KEY, F.missed);
+      renderHomeProgress();
+    }
+    if(F.i < F.items.length - 1){ F.i++; F.revealed = false; renderFlash(); }
+    else { finishFlash(); }
+  }
+  function finishFlash(){
+    $('flashBar').style.width = '100%';
+    saveProgressByUnit(F.byUnit);
+    saveJson(MISTAKES_KEY, F.missed);
+    alert('Flashcards complete: ' + F.known + '/' + F.items.length + ' known. ' + (F.missed.length ? 'Use Retry last mistakes to review the hard ones.' : 'No mistakes marked.'));
+    show('home');
+  }
+  $('revealFlash').addEventListener('click', function(){ F.revealed = true; renderFlash(); });
+  $('knowFlash').addEventListener('click', function(){ markFlash(true); });
+  $('needFlash').addEventListener('click', function(){ markFlash(false); });
+  $('quitFlash').addEventListener('click', function(){
+    if(!confirm('Quit flashcards? Progress from this set will be lost, but marked mistakes stay saved.')) return;
+    if(F && F.missed) saveJson(MISTAKES_KEY, uniqueKeys(F.missed));
+    show('home');
+  });
+
+
   // ---------- QUIZ engine ----------
   var Q = null;
 
@@ -502,9 +773,19 @@ if ("serviceWorker" in navigator) {
     return { ref:ref, type:"mcq", opts:shuffle(opts), chosen:null };
   }
   function startQuiz(list, opts){
-    Q = { items:list.map(buildItem), i:0, score:0, mode:opts.mode, feedback:opts.feedback, title:opts.title };
+    Q = { items:list.map(buildItem), i:0, score:0, mode:opts.mode, feedback:opts.feedback, title:opts.title, lastMistakes:[] };
+    saveJson(MISTAKES_KEY, []);
+    renderHomeProgress();
     show("quiz");
     renderQ();
+  }
+  function syncQuizMistakes(){
+    if(!Q) return;
+    Q.lastMistakes = uniqueKeys(Q.items.filter(function(it){
+      return answered(it) && !isCorrect(it);
+    }).map(function(it){ return refKey(it.ref); }));
+    saveJson(MISTAKES_KEY, Q.lastMistakes);
+    renderHomeProgress();
   }
   function instant(){ return Q.mode === "train" && Q.feedback === "instant"; }
   function answered(it){ return it.type === "order" ? it.picked.length > 0 : it.chosen !== null; }
@@ -564,6 +845,7 @@ if ("serviceWorker" in navigator) {
     if(instant()){
       if(isCorrect(it) && firstTime) Q.score++;
     }
+    syncQuizMistakes();
     renderMcq(it);
     renderNav(it);
   }
@@ -613,6 +895,7 @@ if ("serviceWorker" in navigator) {
     if(it.locked) return;
     it.locked = true;
     if(isCorrect(it)) Q.score++;
+    syncQuizMistakes();
     renderQ();
   }
 
@@ -660,13 +943,16 @@ if ("serviceWorker" in navigator) {
       return;
     }
     if(!answered(it)) return;
+    syncQuizMistakes();
     if(Q.i < Q.items.length - 1){ Q.i++; renderQ(); }
     else { finish(); }
   }
   $("nextBtn").addEventListener("click", primary);
 
   $("quitQuiz").addEventListener("click", function(){
-    if(confirm("Quit this session? Progress will be lost.")) show("home");
+    if(!confirm("Quit this session? Progress will be lost, but answered mistakes stay saved.")) return;
+    syncQuizMistakes();
+    show("home");
   });
 
   document.addEventListener("keydown", function(e){
@@ -683,13 +969,17 @@ if ("serviceWorker" in navigator) {
   // ---------- RESULTS ----------
   function finish(){
     $("qbar").style.width = "100%";
-    var correct = 0, byUnit = {};
+    var correct = 0, byUnit = {}, missed = [];
     Q.items.forEach(function(it){
       var ok = isCorrect(it);
-      if(ok) correct++;
+      if(ok) correct++; else missed.push(refKey(it.ref));
       var u = it.ref.u; byUnit[u] = byUnit[u] || { c:0, t:0 };
       byUnit[u].t++; if(ok) byUnit[u].c++;
     });
+    Q.lastMistakes = uniqueKeys(missed);
+    saveJson(MISTAKES_KEY, Q.lastMistakes);
+    saveProgressByUnit(byUnit);
+
     var total = Q.items.length;
     var pct = Math.round(correct/total*100);
     $("resTitle").textContent = Q.title;
@@ -708,6 +998,8 @@ if ("serviceWorker" in navigator) {
       bd.appendChild(d);
     });
 
+    $("retryMistakes").disabled = missed.length === 0;
+    $("retryMistakes").textContent = missed.length ? ("Retry mistakes (" + missed.length + ")") : "Retry mistakes";
     $("revCount").textContent = correct + "/" + total + " correct";
     var rev = $("resReview"); rev.innerHTML = "";
     Q.items.forEach(function(it, n){
@@ -739,10 +1031,30 @@ if ("serviceWorker" in navigator) {
     show("results");
   }
 
+
+  function refsFromKeys(keys){
+    return keys.map(findQuestionByKey).filter(function(q){ return !!q; });
+  }
   $("retry").addEventListener("click", function(){
     if(!Q){ show("home"); return; }
     var fresh = Q.items.map(function(it){ return it.ref; });
     startQuiz(shuffle(fresh), { mode:Q.mode, feedback:Q.feedback, title:Q.title });
+  });
+  $("retryMistakes").addEventListener("click", function(){
+    var refs = Q ? refsFromKeys(Q.lastMistakes || []) : [];
+    if(refs.length === 0) return;
+    startQuiz(shuffle(refs), { mode:"train", feedback:"instant", title:"Retry Mistakes" });
+  });
+  $("retryLastMistakes").addEventListener("click", function(){
+    var refs = refsFromKeys(loadJson(MISTAKES_KEY, []));
+    if(refs.length === 0) return;
+    startQuiz(shuffle(refs), { mode:"train", feedback:"instant", title:"Retry Last Mistakes" });
+  });
+  $("clearProgress").addEventListener("click", function(){
+    if(!confirm("Clear all saved progress and mistake history?")) return;
+    localStorage.removeItem(PROGRESS_KEY);
+    localStorage.removeItem(MISTAKES_KEY);
+    renderHomeProgress();
   });
 })();
 </script>

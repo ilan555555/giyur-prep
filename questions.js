@@ -422,5 +422,127 @@ window.QUESTIONS = [
   /* Unit 14 - Hebrew */
   { u:14, d:"hard", q:"Hebrew is normally written without vowels. The system of dots and dashes marking the vowels is called:", o:["Nikkud","Gematria","Ta'amim","Dagesh"], a:0, e:"Nikkud are the vowel points placed around the letters; the cantillation marks are 'ta'amim'." },
   { u:14, d:"hard", q:"The numerical value of Hebrew letters (so that chai = 18) is known as:", o:["Gematria","Nikkud","Trop","Masorah"], a:0, e:"Gematria assigns numbers to letters; chet (8) + yud (10) = 18 = 'chai', life." },
-  { u:14, d:"hard", q:"Which Hebrew letter is silent, carrying only the sound of the vowel placed with it?", o:["Aleph","Bet","Shin","Kuf"], a:0, e:"Aleph (like Ayin) has no sound of its own - it takes on the sound of whatever vowel accompanies it." }
+  { u:14, d:"hard", q:"Which Hebrew letter is silent, carrying only the sound of the vowel placed with it?", o:["Aleph","Bet","Shin","Kuf"], a:0, e:"Aleph (like Ayin) has no sound of its own - it takes on the sound of whatever vowel accompanies it." },
+/* ===================== EXPANSION v2 - more questions, mostly hard ===================== */
+  /* Unit 1 - Faith */
+  { u:1, d:"hard", q:"Which of the 13 Principles teaches that the prophecy of Moshe was greater than that of any other prophet?", o:["The supremacy of Moshe's prophecy","The resurrection of the dead","Reward and punishment","Creation from nothing"], a:0, e:"Principle 7 affirms Moshe Rabbeinu's prophecy was unique and superior to all others." },
+  { u:1, d:"hard", q:"The principle of the Torah's immutability teaches that:", o:["The Torah will never be changed or replaced","Only the Oral Torah may change","Each generation may rewrite it","Prophets may add commandments"], a:0, e:"Principle 9: the Torah is unchanging and will not be exchanged for another." },
+  { u:1, d:"hard", q:"Which of the 13 Principles affirms that G-d knows every thought and deed of mankind?", o:["Divine omniscience","Divine incorporeality","The coming of Moshiach","The unity of G-d"], a:0, e:"Principle 10: G-d knows all the deeds and thoughts of human beings." },
+  { u:1, d:"med", q:"'Hashgachah Pratit' means:", o:["G-d's individual providence over each person and event","The 13 Principles","The Written Torah","Human free will"], a:0, e:"Hashgachah Pratit is G-d's detailed, personal supervision of the world." },
+
+  /* Unit 2 - Terms */
+  { u:2, d:"med", q:"'Torah She'be'al Peh' refers to:", o:["The Oral Torah (Mishnah, Talmud and tradition)","The Five Books of Moses","The book of Psalms","The siddur"], a:0, e:"Torah She'be'al Peh, the Oral Law, was transmitted alongside the Written Torah." },
+  { u:2, d:"hard", q:"Maimonides' comprehensive code of all Jewish law, in fourteen books, is the:", o:["Mishneh Torah (Yad HaChazakah)","Shulchan Aruch","Kitzur Shulchan Aruch","Tanya"], a:0, e:"Rambam's Mishneh Torah systematically codifies the entire body of halacha." },
+  { u:2, d:"hard", q:"The 'Tur' (Arba'ah Turim), the four-part code that shaped the Shulchan Aruch, was written by:", o:["Rabbi Yaakov ben Asher","Rashi","Rabbi Yosef Karo","The Vilna Gaon"], a:0, e:"R. Yaakov ben Asher arranged the law into four 'rows' (Turim), the model Karo followed." },
+  { u:2, d:"hard", q:"What is 'Aggadah', as distinct from Halacha?", o:["The non-legal narrative, ethical and homiletic teachings","The binding legal rulings","The fixed text of the prayers","The cantillation system"], a:0, e:"Aggadah is the Sages' non-legal teaching; Halacha is the legal material." },
+  { u:2, d:"med", q:"A 'Beit Din' is:", o:["A rabbinical court of Jewish law","A synagogue","A study hall","A ritual bath"], a:0, e:"A Beit Din of qualified judges rules on halacha, conversion and divorce." },
+
+  /* Unit 3 - Kashrut */
+  { u:3, d:"med", q:"A fish is kosher only if it has:", o:["Fins and scales","Gills and a backbone","Scales only","Fins only"], a:0, e:"Kosher fish need both fins (snapir) and scales (kaskeset)." },
+  { u:3, d:"hard", q:"How do we determine which birds are kosher?", o:["By an accepted tradition (mesorah) of permitted species","By looking for fins and scales","Any flying bird is kosher","By counting the toes"], a:0, e:"The Torah lists forbidden birds; in practice we rely on mesorah for the permitted ones." },
+  { u:3, d:"hard", q:"In kosher slaughter (shechitah), the cut must sever which two passages?", o:["The trachea (windpipe) and the esophagus (gullet)","The two carotid arteries","The spinal cord and aorta","The heart and lungs"], a:0, e:"Shechitah severs the trachea and esophagus in one smooth stroke with a flawless blade." },
+  { u:3, d:"hard", q:"Why is meat soaked and salted (melichah) before cooking?", o:["To draw out the blood, which the Torah forbids eating","To tenderise it","To add flavour","To remove all fat"], a:0, e:"Blood is forbidden, so meat is soaked and salted (or broiled) to extract it." },
+  { u:3, d:"hard", q:"'Glatt' kosher meat specifically indicates that:", o:["The animal's lungs were smooth, free of adhesions","The meat was salted twice","The animal was young","The meat has no fat"], a:0, e:"'Glatt' (smooth) means the lungs were free of problematic adhesions (sirchot)." },
+  { u:3, d:"hard", q:"'Chalav Yisrael' is milk that:", o:["Was supervised by a Jew from the moment of milking","Comes only from cows","Has been boiled","Has the cream removed"], a:0, e:"Chalav Yisrael requires Jewish supervision of the milking to guarantee a kosher source." },
+  { u:3, d:"med", q:"A food that is neither meat nor dairy (eggs, fish, fruit, vegetables) is termed:", o:["Pareve (neutral)","Fleishig","Milchig","Treif"], a:0, e:"Pareve foods are neutral and may be eaten with either meat or dairy." },
+  { u:3, d:"hard", q:"The most widespread custom is to wait how long after meat before eating dairy?", o:["Six hours","One hour","Three hours","A full day"], a:0, e:"Most wait six hours after meat; some communities keep three hours or one, by custom." },
+
+  /* Unit 4 - Tefillin / Tzitzit / Mezuzah */
+  { u:4, d:"hard", q:"The parchments inside tefillin and a mezuzah must be:", o:["Hand-written by a trained scribe (sofer) with kosher ink on parchment","Printed by machine","Written in pencil by a rabbi","Typed in any language"], a:0, e:"A qualified sofer writes the passages by hand with special ink on klaf (parchment)." },
+  { u:4, d:"hard", q:"A mezuzah is correctly affixed:", o:["On the right doorpost as you enter, in the upper third, tilted inward","On the left, near the floor","Flat in the middle of the door","Only on the front gate"], a:0, e:"Right side on entering, upper third of the post, slanted inward (Ashkenazi custom)." },
+  { u:4, d:"hard", q:"On each corner the tzitzit are secured with how many double knots?", o:["Five double knots","Two double knots","Ten double knots","None - only windings"], a:0, e:"Five double knots with four sets of windings between them on each of the four corners." },
+  { u:4, d:"med", q:"On which days are tefillin NOT worn?", o:["Shabbat and festivals","Mondays and Thursdays","Fast days","Rosh Chodesh"], a:0, e:"Shabbat and Yom Tov are themselves a 'sign', so the tefillin sign is not added then." },
+  { u:4, d:"hard", q:"The four Torah passages inside tefillin share which central theme?", o:["Accepting G-d's sovereignty and remembering the Exodus","The laws of kashrut","The festival calendar","The Temple service"], a:0, e:"They include the Shema and two Exodus passages - G-d's oneness and the redemption from Egypt." },
+
+  /* Unit 5 - Shabbat */
+  { u:5, d:"hard", q:"Carrying objects in a public domain on Shabbat is permitted only where there is:", o:["An eruv enclosing the area","A non-Jew to help","A medical need","A small enough bag"], a:0, e:"An eruv halachically merges the domain so carrying within it is allowed." },
+  { u:5, d:"hard", q:"Tearing toilet paper on Shabbat is avoided because of which melacha?", o:["Cutting / tearing to a size (koreya)","Cooking","Writing","Kindling"], a:0, e:"Cutting paper to size is a forbidden tearing; pre-cut tissue is prepared before Shabbat." },
+  { u:5, d:"hard", q:"Turning on an electric light on Shabbat is forbidden because it is treated as:", o:["Kindling - a creative act completing a circuit","Merely a custom to avoid","Muktzeh to touch","Using too much power"], a:0, e:"Switching on electricity is widely ruled to be kindling/creating, a melacha." },
+  { u:5, d:"hard", q:"Asking a non-Jew to do melacha for you on Shabbat (amirah le'akum) is:", o:["Rabbinically forbidden, except in limited cases such as illness","Always permitted","Required every week","Allowed only on Yom Tov"], a:0, e:"Instructing a gentile to do forbidden work is generally prohibited, with narrow exceptions." },
+  { u:5, d:"hard", q:"Opening an umbrella on Shabbat is forbidden chiefly because it resembles:", o:["Making a tent / temporary structure (ohel)","Carrying","Cooking","Writing"], a:0, e:"Spreading an umbrella is like erecting an ohel, a derivative of building." },
+  { u:5, d:"med", q:"The three Shabbat meals are known collectively as:", o:["Shalosh Seudot","Seudat Havra'ah","Melaveh Malkah","Seudat Mitzvah"], a:0, e:"Three festive meals are eaten on Shabbat; the third is Seudah Shlishit." },
+  { u:5, d:"hard", q:"'Melaveh Malkah' is:", o:["A meal Saturday night that escorts out the Shabbat","The Friday-night meal","A Sunday fast","The Shabbat afternoon nap"], a:0, e:"Melaveh Malkah ('escorting the queen') accompanies Shabbat's departure on Saturday night." },
+  { u:5, d:"hard", q:"Returning a pot of food to the flame on Shabbat (chazarah) is allowed only if, among other conditions, the food is:", o:["Fully cooked and still warm, returned to a covered flame (blech)","Cold and raw","Liquid only","Returned by a child"], a:0, e:"Chazarah requires fully-cooked, still-warm food, intent to return it, and a covered flame." },
+  { u:5, d:"hard", q:"Havdalah at the end of Shabbat is made over wine, a flame and:", o:["Fragrant spices (besamim)","Bread","Salt","Honey"], a:0, e:"Havdalah uses wine, besamim (spices) and a braided multi-wick candle." },
+  { u:5, d:"hard", q:"A switched-off mobile phone on Shabbat is 'muktzeh', meaning:", o:["It may not be moved or handled at all","It may be used silently","It may be carried but not used","It is fine if left on silent"], a:0, e:"Electronic devices are muktzeh and may not be handled on Shabbat." },
+  { u:5, d:"med", q:"'Pikuach nefesh' (saving a life) on Shabbat means one must:", o:["Set aside Shabbat restrictions to save a life","Wait until Shabbat ends","Ask three rabbis first","Only call a Jewish doctor"], a:0, e:"Preserving life overrides Shabbat; one acts at once, even in doubt." },
+
+  /* Unit 6 - Calendar */
+  { u:6, d:"med", q:"'Rosh Chodesh' is:", o:["The start of a new Jewish (lunar) month","The new year","Mid-month","A weekly fast"], a:0, e:"Rosh Chodesh, the new moon, opens each month and has added prayers (Hallel, Mussaf)." },
+  { u:6, d:"hard", q:"The 'molad' used in fixing the calendar is:", o:["The calculated mean moment of the new moon","The full moon","Sunrise on the 1st","The spring equinox"], a:0, e:"The molad is the mean lunar conjunction used to set Rosh Chodesh." },
+  { u:6, d:"hard", q:"By the rule 'Lo ADU Rosh', Rosh Hashanah can never fall on:", o:["Sunday, Wednesday or Friday","Monday or Thursday","Shabbat","Tuesday"], a:0, e:"Postponements bar Rosh Hashanah from Sun (A), Wed (D) and Fri (U) to avoid conflicts." },
+  { u:6, d:"med", q:"In the Jewish reckoning, a new day begins at:", o:["Nightfall, the preceding evening","Midnight","Sunrise","Noon"], a:0, e:"'Evening and morning' - the day starts at night, so festivals begin the night before." },
+  { u:6, d:"hard", q:"Although the year-number advances in Tishrei, the Torah counts the months starting from:", o:["Nisan, the month of the Exodus","Tishrei","Elul","Adar"], a:0, e:"Nisan is the first of months in the Torah; Tishrei brings the civil new year." },
+
+  /* Unit 7 - Festivals */
+  { u:7, d:"med", q:"The three pilgrimage festivals (Shalosh Regalim) are:", o:["Pesach, Shavuot and Sukkot","Rosh Hashanah, Yom Kippur and Sukkot","Purim, Chanukah and Pesach","Shavuot, Purim and Tisha B'Av"], a:0, e:"On Pesach, Shavuot and Sukkot the people made pilgrimage to the Temple." },
+  { u:7, d:"hard", q:"The four cups of wine at the Seder correspond to:", o:["The four expressions of redemption in the Torah","The four matriarchs","The four seasons","The four exiles"], a:0, e:"Four 'languages of redemption' are stated in the Exodus, marked by four cups." },
+  { u:7, d:"hard", q:"The 'afikoman' is:", o:["A piece of matzah eaten last, recalling the Pesach offering","The first cup of wine","The bitter herbs","A festive song"], a:0, e:"The afikoman matzah is eaten last; nothing follows it, so its taste lingers." },
+  { u:7, d:"med", q:"Sefirat HaOmer is counted:", o:["Each night for 49 days, from Pesach to Shavuot","Only on Shabbat","For thirty days","From Rosh Hashanah to Yom Kippur"], a:0, e:"The Omer count of 49 days (seven weeks) connects Pesach to Shavuot." },
+  { u:7, d:"hard", q:"Which is one of the five Yom Kippur afflictions?", o:["Not wearing leather shoes","Total silence","Not sitting down","Staying awake all night"], a:0, e:"The five: no eating/drinking, washing, anointing, marital relations or leather footwear." },
+  { u:7, d:"hard", q:"The mitzvah of the sukkah is to:", o:["Make it your home - eat, and ideally sleep, there for seven days","Glance at it once","Build it but stay indoors","Eat a single meal in it"], a:0, e:"One 'dwells' in the sukkah for seven days (with exemptions such as heavy rain)." },
+  { u:7, d:"hard", q:"On Chanukah the lights are added and kindled how?", o:["One more each night; the newest is placed at the left and lit first","All eight every night","Only the shamash is lit","One removed each night"], a:0, e:"Add one nightly; the new light goes to the left and is kindled first, then rightward." },
+  { u:7, d:"hard", q:"Which is one of the four mitzvot of Purim?", o:["Matanot la'evyonim - gifts to the poor","Dwelling in a sukkah","Counting the Omer","Fasting the whole day"], a:0, e:"The four: hearing the Megillah, mishloach manot, matanot la'evyonim, and the festive meal." },
+  { u:7, d:"med", q:"Simchat Torah celebrates:", o:["Completing and immediately restarting the annual Torah-reading cycle","The giving of the Ten Commandments","The Temple's dedication","The new moon"], a:0, e:"On Simchat Torah we finish Devarim and begin Bereishit anew, with dancing." },
+
+  /* Unit 8 - Tzniut */
+  { u:8, d:"hard", q:"The laws of 'negiah' involve:", o:["Refraining from affectionate physical contact with the opposite sex (outside spouse / close family)","Covering mirrors in mourning","Eating separately","Men's head covering"], a:0, e:"Shemirat negiah is refraining from affectionate touch between unmarried men and women." },
+  { u:8, d:"hard", q:"A 'mechitzah' in an Orthodox synagogue is:", o:["A partition separating the men's and women's sections","The platform for Torah reading","The ark holding the Torah","The lobby"], a:0, e:"The mechitzah divides men's and women's seating during prayer." },
+  { u:8, d:"med", q:"Modesty in dress and conduct is referred to by which term?", o:["Tzniut","Kashrut","Tahara","Tefillah"], a:0, e:"Tzniut is the value of modesty and dignity in dress, speech and behaviour." },
+
+  /* Unit 9 - Blessings & Prayer */
+  { u:9, d:"med", q:"The first verse of the Shema proclaims:", o:["The absolute oneness of G-d","The coming of Moshiach","The reward of mitzvot","The sanctity of Shabbat"], a:0, e:"'Shema Yisrael... Hashem Echad' declares that G-d is One." },
+  { u:9, d:"hard", q:"The three daily prayer services are traditionally connected to:", o:["The three Patriarchs - Avraham, Yitzchak and Yaakov","The three festivals","The three Temples","The three Shabbat meals"], a:0, e:"Shacharit, Mincha and Maariv are linked to the Avot (and to the Temple offerings)." },
+  { u:9, d:"hard", q:"The additional 'Mussaf' service is recited on:", o:["Shabbat, festivals and Rosh Chodesh","Every weekday","Fast days only","Yom Kippur alone"], a:0, e:"Mussaf parallels the extra Temple offering of Shabbat, Yom Tov and Rosh Chodesh." },
+  { u:9, d:"hard", q:"During the Amidah, one bows at the start and end of which blessings?", o:["Avot (the first) and Modim (thanksgiving)","Every blessing","Only the final blessing","None at all"], a:0, e:"One bows at the beginning and end of Avot and at Modim." },
+  { u:9, d:"hard", q:"The after-blessing recited following cake and other grain (mezonot) foods is:", o:["Al HaMichya","Borei Nefashot","Birkat Hamazon","Al Hagefen"], a:0, e:"Al HaMichya (a 'me'ein shalosh') follows the five grains when not eaten as bread." },
+  { u:9, d:"hard", q:"After foods whose blessing was Shehakol or Ha'adamah (water, meat, vegetables), the after-blessing is:", o:["Borei Nefashot","Al HaMichya","Birkat Hamazon","Me'ein Shalosh"], a:0, e:"Borei Nefashot is the general concluding blessing for such foods." },
+  { u:9, d:"hard", q:"Before eating bread one first performs:", o:["Netilat Yadayim - ritual hand-washing with a blessing","Tashlich","Havdalah","Birkat Kohanim"], a:0, e:"Hands are washed from a cup, the blessing recited, then Hamotzi is said over the bread." },
+  { u:9, d:"med", t:"order", q:"Arrange the first verse of the Shema:",
+    tokens:["Shema","Yisrael","Ado-nai","Elo-heinu","Ado-nai","Echad"],
+    distractors:["Baruch","shem","kevod","malchuto","Melech","ha'olam"],
+    e:"Shema Yisrael Ado-nai Elo-heinu Ado-nai Echad - Hear O Israel, the L-rd our G-d, the L-rd is One." },
+  { u:9, d:"hard", t:"order", q:"Arrange the blessing over the Shabbat candles (mind the mitzvah formula and the ending):",
+    tokens:["Baruch","atah","Ado-nai","Elo-heinu","Melech","ha'olam","asher","kid'shanu","b'mitzvotav","v'tzivanu","l'hadlik","ner","shel","Shabbat"],
+    distractors:["Chanukah","Yom-Tov","ha-motzi","lechem","she-hakol","borei"],
+    e:"...asher kid'shanu b'mitzvotav v'tzivanu l'hadlik ner shel Shabbat - who sanctified us with His commandments and commanded us to kindle the light of Shabbat." },
+  { u:9, d:"hard", t:"order", q:"Arrange the prayer said on waking each morning (Modeh Ani):",
+    tokens:["Modeh","ani","lefanecha","Melech","chai","v'kayam","she-hechezarta","bi","nishmati","b'chemlah","raba","emunatecha"],
+    distractors:["Baruch","atah","ha'olam","ha-motzi"],
+    e:"Modeh ani lefanecha Melech chai v'kayam she-hechezarta bi nishmati b'chemlah, raba emunatecha - great is Your faithfulness." },
+
+  /* Unit 10 - Life Cycle */
+  { u:10, d:"hard", q:"A brit milah (when the baby is healthy) is performed on:", o:["The eighth day, even if it falls on Shabbat","The first day","The thirtieth day","Any day within the year"], a:0, e:"Circumcision is on the 8th day and overrides Shabbat - but is postponed if the baby is unwell." },
+  { u:10, d:"med", q:"A girl reaches bat mitzvah (becomes obligated in mitzvot) at age:", o:["12","13","11","18"], a:0, e:"Girls reach majority at 12; boys at 13." },
+  { u:10, d:"hard", q:"A Pidyon HaBen is NOT required when:", o:["The father is a Kohen or Levi, or the mother is the daughter of one","The boy is a second son","The child is a girl","The baby was born at night"], a:0, e:"Firstborn sons of Kohanim/Leviim, or of their daughters, are exempt from redemption." },
+  { u:10, d:"hard", q:"A Jewish divorce is effected by a document called a:", o:["Get","Ketubah","Shtar chov","Kinyan"], a:0, e:"The get is the bill of divorce given through a Beit Din; the ketubah is the marriage contract." },
+  { u:10, d:"hard", q:"The 'chevra kadisha' is responsible for:", o:["Ritually preparing the deceased for burial (tahara)","Leading the services","Teaching the children","Baking the matzah"], a:0, e:"The chevra kadisha ('holy society') performs the tahara and ensures a dignified burial." },
+  { u:10, d:"hard", q:"Mourners recite Kaddish for a departed parent for:", o:["Eleven months","Thirty days","Seven days","Exactly twelve months"], a:0, e:"Kaddish for a parent is said for eleven months, within the year-long mourning." },
+  { u:10, d:"med", q:"A 'yahrzeit' is:", o:["The annual anniversary of a death, marked with Kaddish and a candle","The seven-day mourning","The unveiling of the headstone","A baby naming"], a:0, e:"On the yahrzeit a 24-hour candle is lit and Kaddish is recited." },
+
+  /* Unit 11 - Ethics */
+  { u:11, d:"hard", q:"The prohibition 'bal tashchit' forbids:", o:["Needless destruction or waste","Speaking during prayer","Eating before morning prayers","Working after dark"], a:0, e:"Bal tashchit bans wanton destruction (first stated of fruit trees in war), extended to all waste." },
+  { u:11, d:"hard", q:"The ideal proportion of one's income for tzedakah is generally:", o:["A tenth (ma'aser); up to a fifth is praiseworthy","One half","All of it","There is no measure"], a:0, e:"One gives a tenth (ma'aser kesafim); up to a fifth is praised, more is discouraged." },
+  { u:11, d:"med", q:"'Kibbud av va'em' is the mitzvah to:", o:["Honour one's father and mother","Welcome guests","Give charity","Visit the sick"], a:0, e:"Honouring parents is among the Ten Commandments and carries great reward." },
+  { u:11, d:"hard", q:"'Dan l'kaf zechut' means:", o:["Judging other people favourably","Giving charity in secret","Returning lost property","Avoiding gossip"], a:0, e:"One should give others the benefit of the doubt." },
+  { u:11, d:"hard", q:"'Hachnasat orchim' is the mitzvah of:", o:["Welcoming and hosting guests","Comforting mourners","Redeeming captives","Visiting the sick"], a:0, e:"Hospitality to guests, modelled by Avraham, is a treasured kindness." },
+
+  /* Unit 12 - Family Purity */
+  { u:12, d:"hard", q:"During the niddah period, the 'harchakot' are:", o:["Safeguards of separation between husband and wife","Extra prayers","Dietary restrictions","Mikvah preparations"], a:0, e:"Harchakot (e.g. not touching, separate beds) keep the couple apart while she is niddah." },
+  { u:12, d:"hard", q:"A 'bedikah' performed during the seven clean days is:", o:["An internal self-examination using a clean white cloth","Immersion in the mikvah","A blessing over wine","Separating challah"], a:0, e:"Bedikot verify with a white cloth that bleeding has not resumed." },
+  { u:12, d:"hard", q:"Besides family purity, mikvah immersion is essential for:", o:["Conversion to Judaism and immersing new utensils (tevilat kelim)","Baking challah","Lighting Shabbat candles","Reading from the Torah"], a:0, e:"Conversion requires immersion, and new metal/glass eating vessels are immersed before use." },
+
+  /* Unit 13 - History */
+  { u:13, d:"med", q:"Who is regarded as the first Patriarch, the first Jew?", o:["Avraham","Moshe","David","Adam"], a:0, e:"Avraham, who proclaimed the one G-d, is the first of the Patriarchs." },
+  { u:13, d:"med", q:"The Torah was given to the Jewish people at:", o:["Mount Sinai","Mount Moriah","The Jordan River","Jerusalem"], a:0, e:"The Torah was given at Har Sinai, commemorated each year on Shavuot." },
+  { u:13, d:"hard", q:"The First Temple was destroyed by which empire?", o:["Babylon, under Nebuchadnezzar","Rome","Greece","Persia"], a:0, e:"The Babylonians destroyed the First Temple and exiled the people to Babylon." },
+  { u:13, d:"hard", q:"Of the two Talmuds, which is the more extensive and authoritative?", o:["The Babylonian Talmud (Bavli)","The Jerusalem Talmud (Yerushalmi)","They are equal","Neither is authoritative"], a:0, e:"The Talmud Bavli, redacted later, is fuller and generally the deciding text." },
+  { u:13, d:"med", q:"Rashi, the classic commentator on Torah and Talmud, lived in:", o:["11th-century France","2nd-century Israel","16th-century Poland","9th-century Babylonia"], a:0, e:"Rabbi Shlomo Yitzchaki (Rashi), 1040-1105, of Troyes, France." },
+  { u:13, d:"hard", q:"In 1492 the Jews were expelled from:", o:["Spain","England","France","Germany"], a:0, e:"The Spanish Expulsion of 1492 dispersed the Sephardi communities across the world." },
+
+  /* Unit 14 - Hebrew */
+  { u:14, d:"med", q:"How many letters are in the Hebrew alphabet?", o:["22","26","18","24"], a:0, e:"There are 22 letters, five of which take a final 'sofit' form." },
+  { u:14, d:"easy", q:"Hebrew is read and written:", o:["From right to left","From left to right","Top to bottom","In alternating directions"], a:0, e:"Hebrew runs right to left." },
+  { u:14, d:"hard", q:"A 'dagesh' (a dot placed inside a letter) can:", o:["Change the letter's sound (e.g. Bet to Vet)","End a sentence","Represent a number","Mark the tune"], a:0, e:"A dagesh hardens certain letters - Bet/Vet, Kaf/Chaf, Pe/Fe." },
+  { u:14, d:"hard", q:"Which letter is sounded 'sh' or 's' depending on where its dot sits?", o:["Shin/Sin","Bet/Vet","Pe/Fe","Kaf/Chaf"], a:0, e:"A dot on the upper right = Shin (sh); upper left = Sin (s)." }
 ];

@@ -1,4 +1,4 @@
-const CACHE_NAME = "giyur-prep-v1";
+const CACHE_NAME = "giyur-prep-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
